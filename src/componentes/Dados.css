@@ -1,0 +1,47 @@
+.dados { grid-area: dados; align-self: center; }
+
+.dados__numero {
+  font-family: var(--fonte-display);
+  font-weight: 800;
+  font-size: 1.5rem;
+  color: var(--texto-suave);
+}
+
+.dados__nome {
+  font-family: var(--fonte-display);
+  font-weight: 900;
+  font-size: clamp(3rem, 7vw, 5.25rem);
+  line-height: 0.9;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere; /* nomes longos quebram em vez de vazar */
+}
+
+.dados__vazio { max-width: 30rem; margin-top: 1.25rem; color: var(--texto-suave); }
+.dados__vazio p + p { margin-top: 0.75rem; color: var(--texto); }
+
+.tipos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  list-style: none;
+}
+
+.tipo {
+  padding: 0.25rem 0.875rem;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.medidas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem 1.5rem;
+  margin-block: 1.75rem 2rem;
+  padding-block: 1.25rem;
+  border-block: 2px solid var(--linha);
+}
+.medidas__largo { grid-column: 1 / -1; }
+.medidas dt { font-size: 0.875rem; font-weight: 700; color: var(--texto-suave); }
+.medidas dd { font-size: 1.25rem; }

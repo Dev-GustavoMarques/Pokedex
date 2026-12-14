@@ -1,0 +1,69 @@
+.evolucao { grid-area: evolucao; }
+
+.evolucao__linha {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  list-style: none;
+}
+
+.estagio { display: flex; flex-direction: column; gap: 0.5rem; }
+
+/* Mais de 3 opções no mesmo estágio: grade que se adapta à largura */
+.estagio--varios {
+  flex: 1 1 24rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+}
+
+/* Seta entre estágios: uma linha com um triângulo feito de bordas na ponta */
+.seta {
+  flex: none;
+  position: relative;
+  width: 2rem;
+  height: 2px;
+  background: var(--texto-suave);
+}
+.seta::after {
+  content: "";
+  position: absolute;
+  right: -1px;
+  top: -4px;
+  border: 5px solid transparent;
+  border-left: 7px solid var(--texto-suave);
+  border-right: 0;
+}
+
+.evo {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-width: 11rem;
+  padding: 0.375rem 1rem 0.375rem 0.375rem;
+  background: var(--superficie);
+  border: 2px solid transparent;
+  border-radius: 1.25rem;
+  text-align: left;
+  cursor: pointer;
+}
+.evo:hover { border-color: var(--linha); }
+.evo[aria-current="true"] { border-color: var(--texto); cursor: default; }
+.evo img { width: 3.5rem; height: 3.5rem; }
+.evo__nome { display: block; font-weight: 700; line-height: 1.2; }
+.evo__como { display: block; font-size: 0.875rem; color: var(--texto-suave); }
+
+.evolucao__unica { color: var(--texto-suave); }
+
+/* Celular: estágios em coluna, com a seta apontando para baixo */
+@media (max-width: 30rem) {
+  .evolucao__linha { flex-direction: column; align-items: stretch; }
+  .seta { width: 2px; height: 1.25rem; margin-left: 2.1rem; }
+  .seta::after {
+    right: auto; top: auto; left: -4px; bottom: -1px;
+    border: 5px solid transparent;
+    border-top: 7px solid var(--texto-suave);
+    border-bottom: 0;
+  }
+  .evo { width: 100%; }
+}

@@ -1,0 +1,72 @@
+.placa {
+  grid-area: placa;
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1 / 1.05;
+  overflow: hidden;
+  border-radius: var(--raio-placa);
+  /* Corte duro em 50%: metade com a cor do tipo 1, metade com a do tipo 2 */
+  background: linear-gradient(135deg, var(--t1) 0 50%, var(--t2) 50% 100%);
+}
+
+.placa--vazia { --t1: var(--placa-vazia); --t2: var(--placa-vazia); --t-tinta: var(--texto); }
+
+/* Número gigante ao fundo, parcialmente cortado na base */
+.placa__numero {
+  position: absolute;
+  left: 1.25rem;
+  bottom: -0.12em;
+  font-family: var(--fonte-display);
+  font-weight: 900;
+  font-size: clamp(7rem, 21vw, 15rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--t-tinta);
+  opacity: 0.2;
+  user-select: none;
+}
+
+.placa__arte {
+  position: relative;
+  width: 82%;
+  height: auto;
+  filter: drop-shadow(0 1.25rem 1.5rem var(--sombra-arte));
+  animation: surgir 0.6s cubic-bezier(.2, .8, .2, 1.1);
+}
+
+/* Única animação automática da página: a arte "sobe" ao aparecer */
+@keyframes surgir {
+  from { opacity: 0; transform: translateY(1.5rem) scale(0.92); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* Enquanto o próximo Pokémon carrega, o atual fica esmaecido */
+.ficha[data-estado="carregando"] .placa__arte { opacity: 0.25; transition: opacity 0.2s; }
+
+/* Seletor Normal/Shiny: sempre claro, pois fica em cima de cores variadas */
+.alternar {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
+  display: flex;
+  padding: 0.25rem;
+  background: rgb(255 255 255 / 0.8);
+  border-radius: 999px;
+  color: #1B1F3B;
+}
+
+.alternar__opcao {
+  padding: 0.375rem 0.875rem;
+  background: none;
+  border: 0;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.alternar__opcao[aria-pressed="true"] { background: #1B1F3B; color: #FFFFFF; }
+
+@media (max-width: 52rem) {
+  .placa { aspect-ratio: 1 / 1; }
+}

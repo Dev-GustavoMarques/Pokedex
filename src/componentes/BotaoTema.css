@@ -1,0 +1,40 @@
+.tema {
+  grid-area: tema;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 3rem;
+  padding: 0 1rem 0 0.875rem;
+  background: transparent;
+  border: 2px solid var(--linha);
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+}
+.tema:hover { border-color: var(--texto-suave); }
+
+.tema__icone {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  transition: fill 0.2s ease;
+}
+
+/* Ligado: a lua fica preenchida e o botão ganha contorno forte */
+.tema[aria-pressed="true"] { border-color: var(--texto); }
+.tema[aria-pressed="true"] .tema__icone { fill: currentColor; }
+
+/* No celular só o ícone aparece; o texto continua para leitores de tela */
+@media (max-width: 30rem) {
+  .tema { padding: 0; width: 3rem; justify-content: center; }
+  .tema__texto {
+    position: absolute;
+    width: 1px; height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}

@@ -1,50 +1,27 @@
 <!DOCTYPE html>
 <html lang="pt-br">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Pokedex</title>
-        <link rel="stylesheet" href="style.css">
-    </head>
-    <body>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pokédex</title>
+    <meta name="description" content="Consulte qualquer Pokémon pelo nome ou número: tipos, status, evoluções e versão shiny.">
+    <link rel="icon" href="/pokebola.png">
 
-        <header>
-            <section class= 'section' id="titulo_section">
-                <div id="titulo">
-                    <h1 class='pokebola' id="p">P</h1>
-                    <img id="pokebola" src="pngs/pokebola.png" alt="">
-                    <h1 class='pokebola' id="kedex">KEDEX</h1>
-                </div>
-            </section>
-        </header>
-
-        <main>
-            <section class= 'section' id="conteudo_section">
-                <div class="redondo" id="conteudo">
-
-
-                    <img class= 'img' src="" alt="" id="img_pokemon">
-                    <img class= 'img' src="" alt="" id="img_pokemon_shiny">
-                    
-                </div>
-
-                <div id="container">
-                    <img src="pngs/fundo_pokebola.jpeg" alt="" id="retangulo" hidden>
-                    <ul id="infos" class="section"></ul>
-                </div>
-
-            </section>
-        </main>
-
-        <footer>
-            <section class= 'section' id="pesquisa_section">
-                <div class= 'redondo' id='pesquisa'>
-                <input class='redondo' type="text" id="input" placeholder="Nome do pokemon">
-                <button class='redondo' id="botao" type="submit">Encontrar</button>
-                </div>
-            </section>
-        </footer>
-
-        <script src="script.js"></script>
-    </body>
+    <!--
+      Aplica o tema antes do React carregar, para a página não "piscar"
+      clara e depois ficar escura. A mesma regra está em src/hooks/useTema.js.
+    -->
+    <script>
+      try {
+        const salvo = localStorage.getItem('tema')
+        const escuro = salvo ? salvo === 'escuro' : matchMedia('(prefers-color-scheme: dark)').matches
+        document.documentElement.dataset.tema = escuro ? 'escuro' : 'claro'
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <!-- O React desenha toda a interface dentro desta div -->
+    <div id="raiz"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
 </html>
