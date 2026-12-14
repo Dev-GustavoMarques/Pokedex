@@ -106,7 +106,3 @@ O que acontece quando você digita "pikachu" e aperta Enter:
 - **Traduzir mais um item de evolução**: adicione em `PEDRAS`, em `src/dados/traducoes.js`.
 - **Mostrar um dado novo do Pokémon**: veja o JSON em `https://pokeapi.co/api/v2/pokemon/pikachu`, depois leia o campo em `Dados.jsx` (o objeto `pokemon` é exatamente esse JSON).
 - **Criar um componente novo**: crie `NovoComponente.jsx` e `NovoComponente.css` em `componentes/`, importe o CSS dentro do `.jsx` e use `<NovoComponente />` no `App.jsx`.
-
-## 7. Publicar no GitHub Pages
-
-Como agora existe uma etapa de build, o GitHub Pages precisa publicar a pasta `dist/`, não a raiz do repositório. O jeito mais simples é uma GitHub Action que roda `npm run build` e publica `dist/` (em *Settings → Pages → Source*, escolha **GitHub Actions**). O `base: './'` em `vite.config.js` faz o build funcionar em qualquer subpasta, como `usuario.github.io/Pokedex/`.
