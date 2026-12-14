@@ -6,10 +6,14 @@ Os dados vêm da [PokeAPI](https://pokeapi.co/) e as imagens são os sprites ofi
 
 ## Funcionalidades
 
-- Busca por nome ou número na Pokédex nacional. A entrada é normalizada: maiúsculas, acentos, pontos, apóstrofos e espaços são tratados antes da consulta (ex.: `Mr. Mime` vira `mr-mime`).
-- Exibe nome, tipo principal, pontos de vida, ataque, defesa e velocidade.
-- Mostra o sprite normal e o sprite *shiny* lado a lado.
-- Mensagens no campo de busca para sucesso, Pokémon não encontrado e erro de conexão ou do servidor.
+- Busca por nome ou número, com sugestões enquanto você digita (lista das 1025 espécies) e envio com Enter.
+- A entrada é normalizada: maiúsculas, acentos, pontos, apóstrofos, dois-pontos e os símbolos ♀/♂ são tratados (ex.: `Mr. Mime` vira `mr-mime`, `Nidoran♀` vira `nidoran-f`). Espécies cuja forma padrão tem outro nome, como `deoxys`, também são encontradas.
+- Ficha com arte oficial, alternância entre versão normal e *shiny*, todos os tipos, altura, peso, habilidades (incluindo a oculta) e os 6 status base com barras e total.
+- A cor da ficha segue o tipo do Pokémon; com dois tipos, a placa é dividida na diagonal.
+- Linha evolutiva clicável, com a condição de cada evolução (nível, pedra, troca, amizade etc.), incluindo ramificações como a do Eevee.
+- Navegação para o Pokémon anterior e o próximo (também pelas setas ← e → do teclado) e botão **Aleatório**.
+- O endereço muda para `#nome-do-pokemon`, então dá para compartilhar o link e usar voltar/avançar do navegador.
+- Mensagens de erro claras, sem apagar o que foi digitado.
 
 ## Tecnologias
 
@@ -24,22 +28,16 @@ Pokedex/
 ├── index.html    # Estrutura da página
 ├── style.css     # Estilos e layout
 ├── script.js     # Busca na PokeAPI e preenchimento da tela
-├── pngs/         # Imagens da interface (pokébola e fundo)
+├── pngs/         # Ícone da aba (pokébola)
 ├── LICENSE
 └── README.md
 ```
 
 ## Como usar
 
-1. Digite o nome ou o número de um Pokémon no campo de busca.
-2. Clique em **Encontrar**.
-3. Os dados e as imagens aparecem na tela. Se o Pokémon não existir, o campo mostra `❌Pokemon não encontrado`.
-
-## Limitações conhecidas
-
-- Apenas o **primeiro tipo** do Pokémon é exibido, mesmo quando ele tem dois.
-- Nomes com símbolos, como `Nidoran♀`, não são reconhecidos pela normalização. Use o número ou o nome com hífen (ex.: `nidoran-f`).
-- Só são exibidos 4 dos 6 status base da API (ataque especial e defesa especial ficam de fora).
+1. Digite o nome ou o número de um Pokémon e pressione Enter (ou clique em **Buscar**).
+2. Clique numa evolução ou nos vizinhos para continuar explorando.
+3. Para abrir direto um Pokémon, use o endereço com `#`, por exemplo `index.html#pikachu`.
 
 ## Licença
 
