@@ -14,22 +14,41 @@ Os dados vêm da [PokeAPI](https://pokeapi.co/) e as imagens são os sprites ofi
 - Navegação para o Pokémon anterior e o próximo (também pelas setas ← e → do teclado) e botão **Aleatório**.
 - O endereço muda para `#nome-do-pokemon`, então dá para compartilhar o link e usar voltar/avançar do navegador.
 - Mensagens de erro claras, sem apagar o que foi digitado.
+- Modo escuro: segue o sistema por padrão e lembra a escolha manual.
 
 ## Tecnologias
 
-- HTML5
-- CSS3
-- JavaScript puro, sem frameworks e sem etapa de build
+- React 19
+- Vite (servidor de desenvolvimento e build)
+- CSS puro, com variáveis para os temas claro e escuro
+- Fontes Big Shoulders Display e Atkinson Hyperlegible (via Fontsource, sem depender do Google Fonts)
+
+## Como rodar
+
+```bash
+npm install
+npm run dev
+```
+
+Para gerar a versão de produção: `npm run build` (o resultado fica em `dist/`).
+
+O funcionamento interno está explicado em [GUIA.md](GUIA.md).
 
 ## Estrutura do projeto
 
 ```
 Pokedex/
-├── index.html    # Estrutura da página
-├── style.css     # Estilos e layout
-├── script.js     # Busca na PokeAPI e preenchimento da tela
-├── pngs/         # Ícone da aba (pokébola)
-├── LICENSE
+├── index.html          # Página base
+├── src/
+│   ├── App.jsx         # Componente raiz
+│   ├── api/            # Chamadas à PokeAPI
+│   ├── hooks/          # Lógica: busca, lista de espécies, tema
+│   ├── componentes/    # Partes da tela (cada uma com seu CSS)
+│   ├── dados/          # Tipos e traduções
+│   ├── utils/          # Funções de texto e de evolução
+│   └── estilos/        # Variáveis de cor e layout
+├── public/             # Ícone da aba
+├── GUIA.md             # Guia do código
 └── README.md
 ```
 
@@ -37,7 +56,12 @@ Pokedex/
 
 1. Digite o nome ou o número de um Pokémon e pressione Enter (ou clique em **Buscar**).
 2. Clique numa evolução ou nos vizinhos para continuar explorando.
-3. Para abrir direto um Pokémon, use o endereço com `#`, por exemplo `index.html#pikachu`.
+3. Para abrir direto um Pokémon, use o endereço com `#`, por exemplo `.../#pikachu`.
+
+## Limitações conhecidas
+
+- Os nomes das habilidades aparecem em inglês: a PokeAPI não tem tradução para português.
+- As barras de status enchem em 200; valores acima disso (raros, como a Vida 255 do Blissey) aparecem com a barra cheia.
 
 ## Licença
 

@@ -1,88 +1,27 @@
 <!DOCTYPE html>
 <html lang="pt-br">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Pokédex</title>
-        <meta name="description" content="Consulte qualquer Pokémon pelo nome ou número: tipos, status, evoluções e versão shiny.">
-        <link rel="icon" href="pngs/pokebola.png">
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Big+Shoulders+Display:wght@600;800;900&display=swap">
-        <link rel="stylesheet" href="style.css">
-    </head>
-    <body>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pokédex</title>
+    <meta name="description" content="Consulte qualquer Pokémon pelo nome ou número: tipos, status, evoluções e versão shiny.">
+    <link rel="icon" href="/pokebola.png">
 
-        <header class="topo">
-            <a class="marca" href="./" aria-label="Pokédex, página inicial">Pokédex</a>
-
-            <form class="busca" id="busca" role="search" autocomplete="off">
-                <label class="busca__rotulo" for="input">Nome ou número</label>
-                <div class="busca__linha">
-                    <input class="busca__campo" type="search" id="input" name="q" list="sugestoes"
-                           placeholder="Ex.: Pikachu ou 25" spellcheck="false" autocapitalize="off">
-                    <button class="botao botao--forte" id="botao" type="submit">Buscar</button>
-                    <button class="botao" id="aleatorio" type="button">Aleatório</button>
-                </div>
-                <datalist id="sugestoes"></datalist>
-            </form>
-        </header>
-
-        <p class="status" id="status" role="status" aria-live="polite"></p>
-
-        <main class="ficha" id="ficha" data-estado="vazio">
-
-            <section class="placa" id="placa" aria-label="Imagem do Pokémon">
-                <span class="placa__numero" id="numero" aria-hidden="true">???</span>
-                <img class="placa__arte" id="arte" alt="" width="475" height="475">
-
-                <div class="alternar" role="group" aria-label="Versão da imagem">
-                    <button type="button" class="alternar__opcao" id="ver-normal" aria-pressed="true">Normal</button>
-                    <button type="button" class="alternar__opcao" id="ver-shiny" aria-pressed="false">Shiny</button>
-                </div>
-            </section>
-
-            <section class="dados" aria-labelledby="nome">
-                <p class="dados__numero" id="numero-texto"></p>
-                <h1 class="dados__nome" id="nome">Encontre um Pokémon</h1>
-                <ul class="tipos" id="tipos" aria-label="Tipos"></ul>
-
-                <div class="dados__vazio">
-                    <p>Busque pelo nome ou pelo número da Pokédex nacional. As sugestões aparecem enquanto você digita.</p>
-                    <p>
-                        Experimente
-                        <button type="button" class="link" data-busca="bulbasaur">Bulbasaur</button>,
-                        <button type="button" class="link" data-busca="eevee">Eevee</button>,
-                        <button type="button" class="link" data-busca="mr. mime">Mr. Mime</button> ou
-                        <button type="button" class="link" data-busca="150">150</button>.
-                    </p>
-                </div>
-
-                <dl class="medidas">
-                    <div><dt>Altura</dt><dd id="altura">–</dd></div>
-                    <div><dt>Peso</dt><dd id="peso">–</dd></div>
-                    <div class="medidas__largo"><dt>Habilidades</dt><dd id="habilidades">–</dd></div>
-                </dl>
-
-                <h2 class="subtitulo">Status base</h2>
-                <dl class="status-base" id="status-base"></dl>
-            </section>
-
-            <section class="evolucao" aria-labelledby="titulo-evolucao">
-                <h2 class="subtitulo" id="titulo-evolucao">Linha evolutiva</h2>
-                <ol class="evolucao__linha" id="evolucoes"></ol>
-            </section>
-
-            <nav class="vizinhos" aria-label="Pokémon vizinhos na Pokédex">
-                <button type="button" class="vizinho" id="anterior" hidden></button>
-                <button type="button" class="vizinho vizinho--proximo" id="proximo" hidden></button>
-            </nav>
-        </main>
-
-        <footer class="rodape">
-            <p>Dados da <a href="https://pokeapi.co/">PokeAPI</a>. Imagens do repositório <a href="https://github.com/PokeAPI/sprites">PokeAPI/sprites</a>.</p>
-        </footer>
-
-        <script src="script.js"></script>
-    </body>
+    <!--
+      Aplica o tema antes do React carregar, para a página não "piscar"
+      clara e depois ficar escura. A mesma regra está em src/hooks/useTema.js.
+    -->
+    <script>
+      try {
+        const salvo = localStorage.getItem('tema')
+        const escuro = salvo ? salvo === 'escuro' : matchMedia('(prefers-color-scheme: dark)').matches
+        document.documentElement.dataset.tema = escuro ? 'escuro' : 'claro'
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <!-- O React desenha toda a interface dentro desta div -->
+    <div id="raiz"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
 </html>

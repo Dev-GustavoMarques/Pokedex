@@ -1,0 +1,26 @@
+/* Desktop: [marca .......... busca tema]   Celular: [marca ... tema] / [busca] */
+.topo {
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 34rem) auto;
+  grid-template-areas: "marca busca tema";
+  align-items: end;
+  gap: 1.5rem;
+  padding-block: 2.5rem 1.5rem;
+}
+
+.topo__marca {
+  grid-area: marca;
+  font-family: var(--fonte-display);
+  font-weight: 900;
+  font-size: clamp(3rem, 8vw, 4.5rem);
+  line-height: 0.85;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+
+@media (max-width: 52rem) {
+  .topo {
+    grid-template-columns: 1fr auto;
+    grid-template-areas: "marca tema" "busca busca";
+  }
+}

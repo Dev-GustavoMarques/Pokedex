@@ -1,0 +1,30 @@
+.vizinhos {
+  grid-area: vizinhos;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 1.5rem;
+  border-top: 2px solid var(--linha);
+}
+
+.vizinho {
+  display: grid;
+  padding: 0.5rem 0;
+  background: none;
+  border: 0;
+  text-align: left;
+  cursor: pointer;
+}
+.vizinho--proximo { margin-left: auto; text-align: right; }
+.vizinho small { font-size: 0.875rem; color: var(--texto-suave); }
+.vizinho strong {
+  font-family: var(--fonte-display);
+  font-weight: 800;
+  font-size: 1.75rem;
+  line-height: 1.1;
+}
+.vizinho:hover strong {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 2px;
+}
